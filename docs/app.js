@@ -62,6 +62,17 @@
   }
 
   function renderStats() {
+    var hl = $("headline");
+    if (hl) {
+      var t = T(META, "headline");
+      if (!t && RANKS[0] && RANKS[0].rows && RANKS[0].rows[0]) {
+        var r0 = RANKS[0], lab = r0.share_label, val = r0.share_value;
+        var col = (r0.columns || []).filter(function (c) { return c.key === val; })[0];
+        if (lab && r0.rows[0][lab] != null) t = (LANG === "en" ? "No.1 in \u201c" : "「") + T(r0, "title") + (LANG === "en" ? "\u201d: " : "」の1位は ") +
+          r0.rows[0][lab] + (col ? (LANG === "en" ? " (" : "（") + fmt(r0.rows[0][val], col.fmt).replace(/<[^>]+>/g, "") + (LANG === "en" ? ")" : "）") : "");
+      }
+      hl.hidden = !t; hl.textContent = t || "";
+    }
     var box = $("stats"); box.innerHTML = "";
     (META.stats || []).forEach(function (s) {
       var d = document.createElement("div"); d.className = "stat";
@@ -104,14 +115,18 @@
       var h = '<div class="rk"><h3>' + esc(T(r, "title")) + "</h3>";
       if (T(r, "desc")) h += '<p class="desc">' + esc(T(r, "desc")) + "</p>";
       if (T(r, "trend")) h += '<div class="trend"><b>' + (LANG === "en" ? "Pattern: " : "傾向：") + "</b>" + esc(T(r, "trend")) + "</div>";
+      if (!sortKey) h += '<div class="viz" id="viz"></div>';
+      var showCol = function (c, ci) { return !(window.innerWidth < 640 && ci > 0 && !c.bar && c.m !== true && c.type !== "link"); };
       h += '<div class="tw"><table><thead><tr><th class="no">#</th>';
-      r.columns.forEach(function (c) {
+      r.columns.forEach(function (c, ci) {
+        if (!showCol(c, ci)) return;
         h += '<th data-k="' + esc(c.key) + '" class="' + (c.type === "num" ? "n" : "") + '">' + esc(T(c, "label")) + "</th>";
       });
       h += "</tr></thead><tbody>";
       rows.slice(0, limit).forEach(function (row, i) {
         h += '<tr class="' + (i < 3 && !sortKey ? "top3" : "") + '"><td class="no">' + (i + 1) + "</td>";
-        r.columns.forEach(function (c) {
+        r.columns.forEach(function (c, ci) {
+          if (!showCol(c, ci)) return;
           var v = row[c.key];
           if (c.type === "num") {
             var bar = (c.key === barCol && maxv > 0 && typeof v === "number") ?
@@ -131,6 +146,9 @@
       if (T(r, "method")) h += '<details class="method"><summary>' + (LANG === "en" ? "How this is calculated" : "計算方法と注意") + "</summary><p>" + esc(T(r, "method")) + "</p></details>";
       h += "</div>";
       box.innerHTML = h;
+      if (window.ASWK_VIZ && $("viz")) try { window.ASWK_VIZ(r, $("viz"), LANG, fmt, T, S); } catch (e) { console.error(e); }
+      if (window.innerWidth < 640 && r.columns.some(function (c, ci) { return !showCol(c, ci); }))
+        box.querySelector(".rkfoot span").insertAdjacentHTML("beforeend", LANG === "en" ? " · rotate or widen to see all columns" : "（横にすると全部の列が見られます）");
       box.querySelectorAll("th[data-k]").forEach(function (th) {
         th.onclick = function () {
           var k = th.getAttribute("data-k");

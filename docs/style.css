@@ -71,3 +71,36 @@ details summary{cursor:pointer}
   #leaflet{height:420px}
   th,td{padding:6px 5px}
 }
+
+/* ---- sites-14 で追加：一番の驚き・グラフ・スマホ ---- */
+.hero{background:linear-gradient(135deg,var(--c) 0%,color-mix(in srgb,var(--c) 70%,#000) 100%)}
+.headline{font-size:clamp(18px,2.8vw,24px);font-weight:800;line-height:1.5;margin:0 0 22px;max-width:40em;
+  background:rgba(255,255,255,.14);border-left:6px solid #ffd43b;padding:12px 16px;border-radius:6px}
+.stat{backdrop-filter:blur(2px)}
+.stat b{font-size:32px}
+.viz{margin:4px 0 16px;padding:10px 6px 4px;border:1px solid var(--line);border-radius:10px;background:#fcfcfd}
+.viz svg{width:100%;height:auto;display:block}
+.viz .vl{font-size:12px;fill:#3b3d44}
+.viz .vv{font-size:12px;fill:#5c5f66;font-variant-numeric:tabular-nums}
+.viz .grid{stroke:#e3e4e8;stroke-width:1}
+.viz .worldmap path:hover{stroke:#111;stroke-width:1}
+.legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;color:var(--sub);padding:6px 8px 2px}
+.legend .lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-2px}
+.rk{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.04)}
+tbody tr:hover{background:#f7f7fa}
+@media (max-width:640px){
+  .hero{padding:28px 0 20px}
+  .stat{min-width:0;flex:1 1 42%}
+  .stat b{font-size:24px}
+  .rk{padding:12px}
+  table{font-size:13px}
+  td:nth-child(2){max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  .tabs button{white-space:nowrap}
+}
+
+.top nav a{white-space:nowrap}
+@media (max-width:640px){
+  #navsearch,#navmap{display:none}
+  .brand{max-width:45vw}
+}
