@@ -13,7 +13,10 @@
  ],
  "langs": [
   "ja",
-  "en"
+  "en",
+  "zh",
+  "ko",
+  "es"
  ],
  "search": {
   "placeholder": "議員名・政党で検索",
@@ -29,5 +32,14 @@
    "質問の原稿も秘書や党の職員が書くことがあります。"
   ]
  },
- "contact": "arai-sarai-data@proton.me"
+ "contact": "arai-sarai-data@proton.me",
+ "title_zh": "国会“自己的话”排行榜",
+ "tagline_zh": "大臣的答辩有多少是官僚写的稿子？我们从国会会议记录中学习官僚的说话方式，测量每位政治家的“官僚用语”比例。",
+ "short_zh": "国会“自己的话”排行榜",
+ "title_ko": "国会「자기 말」 랭킹",
+ "tagline_ko": "장관 답변은 어디까지 관료가 쓴 원고일까. 국회 회의록에서 관료의 말투를 학습해 정치인별 ‘관료 말투’ 비율을 측정했습니다.",
+ "short_ko": "国会「자기 말」 랭킹",
+ "title_es": "Ranking de «palabras propias» en la Dieta",
+ "tagline_es": "¿Cuánto de lo que responden los ministros es texto burocrático? Aprendimos el lenguaje de los funcionarios en las actas de la Dieta y lo medimos para cada político.",
+ "short_es": "Ranking de «palabras propias» en la Dieta"
 }

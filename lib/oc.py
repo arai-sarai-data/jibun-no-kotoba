@@ -224,17 +224,79 @@ def today():
     return _dt.date.today().isoformat()
 
 
+# ---- 多言語：英語の見出しを中国語・韓国語・スペイン語に（lib/tr.tsv の対訳表） ----
+_TR = None
+
+
+def _tr_table():
+    global _TR
+    if _TR is None:
+        _TR = {}
+        p = Path(__file__).with_name("tr.tsv")
+        if p.exists():
+            for line in p.read_text(encoding="utf-8").splitlines():
+                c = line.split("\t")
+                if len(c) == 4:
+                    _TR[c[0]] = {"zh": c[1], "ko": c[2], "es": c[3]}
+    return _TR
+
+
+def tr(text, lang):
+    t = _tr_table()
+    if not text:
+        return None
+    if text in t:
+        return t[text][lang]
+    for k, v in t.items():          # 「%s」を含む型
+        if "%s" in k:
+            pat = "^" + re.escape(k).replace("%s", "(.+?)") + "$"
+            m = re.match(pat, text)
+            if m:
+                inner = tr(m.group(1), lang) or m.group(1)
+                return v[lang].replace("%s", inner)
+    for pre in ("Japan: ", "World: "):  # 「Japan: 〇〇」のような組み合わせ
+        if text.startswith(pre):
+            rest = tr(text[len(pre):], lang)
+            if rest:
+                return t[pre][lang] + rest
+    return None
+
+
+def add_langs(obj, keys=("title", "tab", "desc", "label", "headline", "unit")):
+    for k in keys:
+        en = obj.get(k + "_en")
+        if not en:
+            continue
+        for lang in ("zh", "ko", "es"):
+            if obj.get(k + "_" + lang) is None:
+                v = tr(en, lang)
+                if v:
+                    obj[k + "_" + lang] = v
+
+
 def write(meta: dict, rankings: list, search: list | None = None, geo: dict | None = None):
     """公開用 JSON を書き出す。最低限の整合性チェックもここで行う。"""
     check(isinstance(rankings, list) and len(rankings) > 0, "ランキングが空です")
     for r in rankings:
         check(r.get("id") and r.get("title") and r.get("columns"), "ランキング定義が不完全: %s" % r.get("id"))
-        check(len(r.get("rows", [])) > 0, "ランキング %s の行が0件です" % r["id"])
+        check(r.get("per_country") or len(r.get("rows", [])) > 0, "ランキング %s の行が0件です" % r["id"])
         for c in r["columns"]:
             if c.get("type") == "num":
                 for row in r["rows"][:50]:
                     v = row.get(c["key"])
                     check(v is None or isinstance(v, (int, float)), "数値列 %s に数値以外: %r" % (c["key"], v))
+    for r in rankings:
+        t = r.get("trend")
+        if t and not r.get("trend_en"):
+            m = re.match(r"上位(\d+)\S*?のうち、(.+)。$", t)
+            if m:
+                parts = re.findall(r"(\S+) (\d+)\S*", m.group(2).replace("、", " , "))
+                r["trend_en"] = "Among the top %s: %s." % (m.group(1), ", ".join("%s %s" % (a, b) for a, b in parts if a != ","))
+        add_langs(r)
+        for c in r["columns"]:
+            add_langs(c)
+    for st in meta.get("stats", []):
+        add_langs(st)
     meta = dict(meta)
     meta.setdefault("status", "ok")
     meta.setdefault("updated", today())

@@ -104,3 +104,6 @@ tbody tr:hover{background:#f7f7fa}
   #navsearch,#navmap{display:none}
   .brand{max-width:45vw}
 }
+
+#langsel{background:#2b2c31;color:#fff;border:1px solid #666;border-radius:4px;padding:2px 4px;font-size:13px}
+.pc{margin:0 0 10px}.pc select{font-size:16px;padding:6px 8px;border:2px solid var(--c);border-radius:8px;margin-left:6px;max-width:70vw}

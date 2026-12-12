@@ -93,9 +93,9 @@
         (v != null ? "：" + esc(plain(fmt(v, col.fmt))) : "") + "</title></path>";
     });
     h += "</svg>";
-    var legend = m.diverging ? (LANG === "en" ? '<span class="lg"><i style="background:#e03131"></i>' + esc(m.neg_en || "negative") + '</span><span class="lg"><i style="background:#1971c2"></i>' + esc(m.pos_en || "positive") + "</span>"
+    var legend = m.diverging ? (LANG !== "ja" ? '<span class="lg"><i style="background:#e03131"></i>' + esc(m.neg_en || "negative") + '</span><span class="lg"><i style="background:#1971c2"></i>' + esc(m.pos_en || "positive") + "</span>"
       : '<span class="lg"><i style="background:#e03131"></i>' + esc(m.neg || "マイナス") + '</span><span class="lg"><i style="background:#1971c2"></i>' + esc(m.pos || "プラス") + "</span>") : "";
-    el.innerHTML = h + '<div class="legend">' + legend + '<span class="note">' + (LANG === "en" ? "Hover a country for its value. Grey = no data." : "国にカーソルを合わせると値が出ます。灰色はデータなし。") + "</span></div>";
+    el.innerHTML = h + '<div class="legend">' + legend + '<span class="note">' + (LANG !== "ja" ? (window.ASWK_U ? window.ASWK_U("Hover a country for its value. Grey = no data.") : "Hover a country for its value. Grey = no data.") : "国にカーソルを合わせると値が出ます。灰色はデータなし。") + "</span></div>";
   }
 
   window.ASWK_VIZ = function (r, el, LANG, fmt, T) {
