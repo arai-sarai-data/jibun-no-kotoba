@@ -1,0 +1,74 @@
+name: update
+on:
+  schedule:
+    - cron: "23 18 3 * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["docs/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache/restore@v4
+        with:
+          path: raw/cache
+          key: raw-cache-${{ github.run_id }}
+          restore-keys: raw-cache-
+      - run: pip install -r requirements.txt
+      - name: 公開データを取得・検証・集計
+        run: python fetch.py
+        env:
+          OC_WAIT: "1.5"
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: raw/cache
+          key: raw-cache-${{ github.run_id }}
+      - name: 変更があればコミット
+        run: |
+          git config user.name "arai-sarai-data"
+          git config user.email "arai-sarai-data@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet || git commit -m "データ更新 $(date +%Y-%m-%d)"
+          git push
+
+  deploy:
+    needs: [fetch]
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: d
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # まれに「artifact が見つからない」で失敗するので、少し待ってやり直す
+      - if: steps.d.outcome == 'failure'
+        run: sleep 45
+      - if: steps.d.outcome == 'failure'
+        uses: actions/deploy-pages@v4

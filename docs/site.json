@@ -1,0 +1,33 @@
+{
+ "repo": "arai-sarai-data/jibun-no-kotoba",
+ "title": "国会「自分の言葉」ランキング",
+ "title_en": "Own Words in the Diet",
+ "short": "国会「自分の言葉」ランキング",
+ "short_en": "Own Words in the Diet",
+ "tagline": "大臣の答弁は、どこまで役所の作文なのか。官僚が実際に話す言葉を国会会議録から学ばせ、政治家ごとに「官僚語」の割合を測りました。",
+ "tagline_en": "How much of a minister's answer is bureaucratic boilerplate? We learned bureaucrats' own phrasing from Diet records and measured it for every politician.",
+ "color": "#e03131",
+ "hashtags": [
+  "国会",
+  "官僚答弁"
+ ],
+ "langs": [
+  "ja",
+  "en"
+ ],
+ "search": {
+  "placeholder": "議員名・政党で検索",
+  "placeholder_en": "Search"
+ },
+ "about": {
+  "what": "国会会議録の発言を、官僚（政府参考人など）の言葉と、議員の言葉に分けて統計的に比べ、官僚に特徴的な言い回しを自動で抽出します。その言い回しが大臣・議員の発言にどれだけ含まれるかを測ります。",
+  "method": "官僚語率＝発言のうち、官僚に特徴的な言い回し（統計的に抽出）が占める割合。読み上げ率＝発言の文のうち、同じ年の官僚の答弁とほぼ同じ文が占める割合。",
+  "notes": [
+   "政府の公式見解を正確に述べる必要がある場面では、官僚語が多くなるのは自然です。良し悪しではなく、話し方の傾向を示す指標です。",
+   "答弁するのは政府側（大臣・副大臣・政務官）だけなので、答弁の比較は同じ役職どうしで行っています。",
+   "会議録は言いよどみなどが整えられた文章です。",
+   "質問の原稿も秘書や党の職員が書くことがあります。"
+  ]
+ },
+ "contact": "arai-sarai-data@proton.me"
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国会「自分の言葉」ランキング</title>
+<meta name="description" content="大臣の答弁は、どこまで役所の作文なのか。官僚が実際に話す言葉を国会会議録から学ばせ、政治家ごとに「官僚語」の割合を測りました。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<meta property="og:type" content="website">
+<meta property="og:title" content="国会「自分の言葉」ランキング">
+<meta property="og:description" content="大臣の答弁は、どこまで役所の作文なのか。官僚が実際に話す言葉を国会会議録から学ばせ、政治家ごとに「官僚語」の割合を測りました。">
+<meta property="og:url" content="https://arai-sarai-data.github.io/jibun-no-kotoba/">
+<meta property="og:image" content="https://arai-sarai-data.github.io/jibun-no-kotoba/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arai-sarai-data.github.io/jibun-no-kotoba/og.png">
+<link rel="canonical" href="https://arai-sarai-data.github.io/jibun-no-kotoba/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23111%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2234%22 text-anchor=%22middle%22 fill=%22%23ffd43b%22 font-family=%22sans-serif%22 font-weight=%22900%22%3E%E6%B4%97%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="./" class="brand" id="brand"></a>
+    <nav>
+      <a href="#rank" data-t="nav_rank">ランキング</a>
+      <a href="#map" id="navmap" hidden data-t="nav_map">地図</a>
+      <a href="#search" id="navsearch" hidden data-t="nav_search">検索</a>
+      <a href="about.html" data-t="nav_about">出典・注意</a>
+      <button id="langbtn" hidden>EN</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+    <div class="stats" id="stats"></div>
+    <p class="updated" id="updated"></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="status" class="status" hidden></div>
+
+  <section id="search" hidden>
+    <h2 data-t="h_search">さがす</h2>
+    <input id="q" type="search" autocomplete="off">
+    <div id="results"></div>
+  </section>
+
+  <section id="map" hidden>
+    <h2 data-t="h_map">地図</h2>
+    <div class="mapctl" id="mapctl"></div>
+    <div id="leaflet"></div>
+    <p class="note" id="mapnote"></p>
+  </section>
+
+  <section id="rank">
+    <h2 data-t="h_rank">ランキング</h2>
+    <div class="tabs" id="tabs"></div>
+    <div id="ranking"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p id="footsrc"></p>
+    <p><a href="about.html" data-t="f_about">出典・計算方法・免責・訂正のお願い</a></p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="app.js"></script>
+<script src="aswk-footer.js" defer></script>
+<script src="i18n-kit.js" defer></script>
+</body>
+</html>
