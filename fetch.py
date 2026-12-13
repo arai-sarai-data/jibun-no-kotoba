@@ -273,8 +273,11 @@ def run():
             for sen in sentences(t):
                 hs = np.fromiter(shingles(sen), dtype=np.uint64)
                 s["sent"] += 1
-                if len(hs) >= 2 and np.isin(hs, hb).mean() >= 0.8:
-                    s["read"] += 1
+                if len(hs) >= 2:
+                    # hb は並べ替え済み：二分探索で照合（np.isin は毎回巨大配列を並べ替えて非常に遅い）
+                    ix = np.minimum(np.searchsorted(hb, hs), len(hb) - 1)
+                    if (hb[ix] == hs).mean() >= 0.8:
+                        s["read"] += 1
         if i % 20000 == 0:
             oc.log("score", i, "/", len(data))
     avg_b = cvb / tb if tb else None
