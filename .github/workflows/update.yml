@@ -36,7 +36,7 @@ jobs:
       - name: 公開データを取得・検証・集計
         run: python fetch.py
         env:
-          OC_WAIT: "1.5"
+          OC_WAIT: "1.0"
       - uses: actions/cache/save@v4
         if: always()
         with:

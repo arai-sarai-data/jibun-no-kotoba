@@ -17,7 +17,7 @@ import numpy as np
 from lib import oc
 
 API = "https://kokkai.ndl.go.jp/api/speech"
-YEARS = float(os.environ.get("KOKKAI_YEARS", "1.5"))
+YEARS = float(os.environ.get("KOKKAI_YEARS", "1"))
 MIN_CHARS_GOV = 6000      # ランキングに載せる最低の答弁文字数
 MIN_CHARS_MEM = 8000      # 質問者の最低文字数
 NMIN, NMAX = 2, 5         # 言い回しの長さ（形態素の数）
